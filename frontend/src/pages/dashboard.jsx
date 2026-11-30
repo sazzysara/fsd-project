@@ -24,14 +24,14 @@ function Dashboard() {
     },)
     */}
     const checkendpoint=async ()=>{
-        const response =await API.get("/api/get");
-        console.log(response.data.message);
+       // const response =await API.get("/api/get");
+        //console.log(response.data.message);
     }
 
     return(
        //<button onClick={displaydata}>Button</button>
     <>
-    <div>{userdata.username}</div>
+    <div>{userdata.email}</div>
     <div>{userdata.password}</div>
     <button onClick={checkendpoint}>Button</button>
     </>

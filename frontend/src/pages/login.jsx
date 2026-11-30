@@ -41,7 +41,7 @@ function Login() {
         */}
     try{
         const response=await API.post("/api/users/login",logindata)
-        if(response.data.suceess===true){
+        if(response.data.success===true){
           alert("Login successful")
           navigate("/dashboard",{state:response.data.ldata})
         }
@@ -74,7 +74,7 @@ function Login() {
     <button type="submit" onClick={()=>console.log(email,pass)}>Submit</button>
     <button type="submit" onClick={()=>Print()}>submit</button>
   */}
-<form action="">
+<form onSubmit={handlesubmit}>
     <div className="flex justify-center items-center min-h-screen">
       <div className="border-2 border-purple-500 flex flex-col justify-center items-center gap-3">
          <label className="font-bold">Name</label>
@@ -82,7 +82,7 @@ function Login() {
          <label className="font-bold">Password</label>
          <input type="password" required placeholder="Enter your password" name="password"  onChange={handlechange}></input>
          {/* <button type="submit" onClick={()=>console.log(email,pass)}>Submit</button> */}
-         <button type="submit" onClick={handlesubmit}>submit</button>
+         <button type="submit" >submit</button>
 
       </div>
     </div>
