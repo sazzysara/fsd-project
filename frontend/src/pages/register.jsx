@@ -26,7 +26,6 @@ const onSubmit1=async(data)=>{
 }
 return(
     <form onSubmit={handleSubmit(onSubmit1)}>
-    {/* <div className="text-blue-500 text-5xl font-bold">HI</div> */}
     <div className="flex justify-center items-center min-h-screen">
         <div className="border-2 border-gray-800 rounded-2xl p-5 flex flex-col items-center gap-3 ">
         <h2 className="flex flex-col justify-center font-bold text-purple-600">Register Details</h2>

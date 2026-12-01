@@ -3,13 +3,13 @@ const User=require("../models/user")
 const registerUser = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
-        if(!name || !password || !email || !age){
-            return res.status(400).json({
-                success:false,
-                message:"all fields are required"
-            })
+        // if(!name || !password || !email || !age){
+           // return res.status(400).json({
+             //   success:false,
+               // message:"all fields are required"
+    //}) this is not possible as we gave required true in user.js
         
-        }
+    
         
         const extinguser=await User.findOne({email})
         if(extinguser){
@@ -36,6 +36,19 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+        
+        if(error.name==="ValidationError"){
+            return res.status(400).json({
+                success:false,
+                message:error.message
+            })
+        }
+        if(error.code===11000){
+            return res.status(400).json({
+                success:false,
+                message:"Email already existed"
+            })
+        }
         res.status(500).json({
             success: false,
             message: "Registraiton failed",

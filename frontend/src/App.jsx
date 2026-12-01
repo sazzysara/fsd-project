@@ -2,8 +2,6 @@ import { useState } from "react";
 import { BrowserRouter, Routes, Route} from 'react-router-dom'
 
 
-import project from '../src/pages/project'
-import task from './pages/task'
 import Login from "./pages/login";
 import Team from "./pages/team";
 import Clients from "./pages/clients";
