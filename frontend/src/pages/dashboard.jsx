@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import API from "../components/FormSchema/api";
 
 
-function Dashboard() {
+function Dashboard() {  
 
     const location=useLocation();
     const[userdata,setUserdata]=useState({});
