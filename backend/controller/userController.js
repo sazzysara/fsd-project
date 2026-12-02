@@ -4,14 +4,14 @@ const jwt=require("jsonwebtoken")
 const registerUser = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
+
         // if(!name || !password || !email || !age){
            // return res.status(400).json({
              //   success:false,
                // message:"all fields are required"
     //}) this is not possible as we gave required true in user.js
-        
-    
-        
+
+
         const extinguser=await User.findOne({email})
         if(extinguser){
             return res.status(409).json({
