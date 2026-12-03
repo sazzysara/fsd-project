@@ -6,7 +6,11 @@ function userDetails() {
         useEffect(()=>{
             const getdata=async ()=>{
                 try{
+                    const token = localStorage.getItem("token")
                     const response=await API.get("/api/users/getusers")
+                      headers:{
+                    Authorization: `Bearer ${token}`  
+                 }
                     if(response.data.success){
                         setUserdata(response.data.data)
                     }
