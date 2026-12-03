@@ -7,14 +7,17 @@ const dotenv = require("dotenv")
 dotenv.config()
 connectDB()
 
-const userRoutes = require("./routes/userRouter")
+const authRoutes = require("./routes/authRouter")
+const userRoutes= require("./routes/userRouter")
+const errorhandlemiddleware = require("./middleware/errorhandlemiddleware")
 const app=express()
 app.use(cors())
 app.use(express.json())
 
 
-app.use("/api/users", userRoutes);
-
+app.use("/api/users",userRoutes);
+app.use("/api/auth",authRoutes)
+app.use(errorhandlemiddleware)
 
 app.listen(5001,()=>{
     console.log("Server is running on port 5001")
