@@ -9,6 +9,7 @@ router.get("/getUsers",
     authorizedrole("admin"),
     getUsers
 )
+
 router.get("/getusersbyid",
     authmiddleware,
     getUserById
