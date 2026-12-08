@@ -15,4 +15,10 @@ router.get("/getusersbyid",
     getUserById
 )
 router.patch("/updateuserprofile",authmiddleware,authorizedrole("admin",updateuserprofile))
+router.post(
+  "/upload-profile-photo",
+  authmiddleware,
+  upload.single("profilePhoto"),
+  uploadProfilePhoto
+);
 module.exports=router
