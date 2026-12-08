@@ -1,3 +1,15 @@
+const User = require("../models/user");
+const crypto = require("crypto");
+
+const {
+    PutObjectCommand,
+    GetObjectCommand
+} = require("@aws-sdk/client-s3");
+
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
+
+const s3 = require("../config/s3");
+
 const getUsers=async(req,res)=>{
     try{
         const users=await User.find().select("-password")
@@ -15,7 +27,7 @@ const getUsers=async(req,res)=>{
 }
 const getUserById = async(req,res)=>{
     try{
-        const userdata=await User.findById().select("-password")
+        const userdata=await User.findById(req.user.id).select("-password")
 
         res.status(200).json({
             success: true,
@@ -33,7 +45,7 @@ const getUserById = async(req,res)=>{
 
 const updateuserprofile=async(req,res,next)=>{
     try{
-        const{name,email,age}=req.body;
+        const{id,name,email,age}=req.body;
         const update={}
     if(id=== undefined){
         return res.status(400).json({
@@ -62,12 +74,12 @@ const updateuserprofile=async(req,res,next)=>{
        ).select("-password")
 
     if(!updateuser){
-        return res.statuse(400).json({
+        return res.status(400).json({
             success:false,
             message:"No updated user"
         })
     }
-    res.status(400).json({
+    res.status(200).json({
         success:true,
         message:"Data updated",
         data:updateuser
@@ -76,7 +88,7 @@ const updateuserprofile=async(req,res,next)=>{
         next(error)
     }
 }
-const uploadProfilePhoto = async (req, res) => {
+const uploadProfilePhoto = async (req, res,next) => {
   try {
     // Check whether an image was uploaded
     if (!req.file) {
@@ -128,7 +140,7 @@ const uploadProfilePhoto = async (req, res) => {
 };
 
 
-const getProfilePhoto = async (req, res) => {
+const getProfilePhoto = async (req, res,next) => {
   try {
     // Find the authenticated user's document
     const user = await User.findById(req.user.id);

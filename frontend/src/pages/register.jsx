@@ -13,7 +13,7 @@ const onSubmit1=async(data)=>{
     try{
     console.log(data)
 
-    const response =await API.post("/api/users/register",data);
+    const response =await API.post("/api/auth/register",data);
     
     if(response.data.success===true){
         console.log("going to login page")
