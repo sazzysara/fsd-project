@@ -13,7 +13,29 @@ const errorhandlemiddleware = require("./middleware/errorhandlemiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app=express()
 app.use(cors())
+const allowedorigins = [
+    "http://localhost:5173",
+    "https://pulsework-ai.vercel.app"
+
+]
+
+const corsOptions = {
+    origin: function(origin, callback){
+        if(!origin){
+            return callback(null, true)
+        }
+        if(allowedorigins.includes(origin)){
+            callback(null, true);
+        }else{
+            callback(new Error("Not allowed by CORS"))
+        }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeader: ["Content-type","Authorization"]
+}
+app.use(cors(corsOptions))
 app.use(express.json())
+
 
 app.use(limiter) //up
 app.use("/api/users",limiter,userRoutes);

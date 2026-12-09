@@ -9,7 +9,7 @@ function userDetails() {
                     const token = localStorage.getItem("token")
                     const response=await API.get("/api/users/getusers")
                       headers:{
-                    Authorization: `Bearer ${token}`  
+                      Authorization: `Bearer ${token}`  
                  }
                     if(response.data.success){
                         setUserdata(response.data.data)
@@ -40,6 +40,7 @@ function userDetails() {
                     <td>{user.name} </td>
                     <td>{user.email} </td>
                     <td>{user.age} </td>
+                    <td onClick={()=>handledelete(user._id)}>Delete</td>
 
                 </tr>
                 ))}
