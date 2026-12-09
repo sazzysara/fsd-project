@@ -15,7 +15,7 @@ const app=express()
 app.use(cors())
 const allowedorigins = [
     "http://localhost:5173",
-    "https://pulsework-ai.vercel.app"
+    "https://fsd-project-pearl-one.vercel.app"
 
 ]
 
