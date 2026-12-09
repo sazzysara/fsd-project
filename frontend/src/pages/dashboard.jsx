@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import API from "../components/FormSchema/api";
-
+import API from "../components/api"
 
 function Dashboard() {  
 
