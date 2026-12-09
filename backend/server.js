@@ -12,11 +12,10 @@ const userRoutes= require("./routes/userRouter")
 const errorhandlemiddleware = require("./middleware/errorhandlemiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app=express()
-app.use(cors())
+
 const allowedorigins = [
     "http://localhost:5173",
-    "https://fsd-project-pearl-one.vercel.app"
-
+    "https://fsd-project-two-eta.vercel.app"
 ]
 
 const corsOptions = {
