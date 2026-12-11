@@ -69,9 +69,7 @@ function Login() {
     function Print(){
         console.log(logindata)
     }
-  
-    
-  return (
+return (
 
   <>
   {/*
@@ -81,20 +79,65 @@ function Login() {
     <button type="submit" onClick={()=>console.log(email,pass)}>Submit</button>
     <button type="submit" onClick={()=>Print()}>submit</button>
   */}
-<form onSubmit={handlesubmit}>
-    <div className="flex justify-center items-center min-h-screen">
-      <div className="border-2 border-purple-500 flex flex-col justify-center items-center gap-3">
-         <label className="font-bold">Name</label>
-         <input type="email" required id="email" placeholder="username" name="email"  onChange={handlechange}></input>
-         <label className="font-bold">Password</label>
-         <input type="password" required placeholder="Enter your password" name="password"  onChange={handlechange}></input>
-         {/* <button type="submit" onClick={()=>console.log(email,pass)}>Submit</button> */}
-         <button type="submit" >submit</button>
+
+  <form onSubmit={handlesubmit}>
+    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-100 via-white to-purple-200">
+
+      <div className="w-full max-w-md bg-white shadow-2xl rounded-2xl p-10 border border-purple-200 flex flex-col justify-center items-center gap-5">
+
+        <h1 className="text-3xl font-bold text-purple-700">
+          Welcome Back!
+        </h1>
+
+        <p className="text-gray-500 text-sm">
+          Login to your account
+        </p>
+
+        <div className="w-full">
+          <label className="font-semibold text-gray-700 block mb-2">
+            Email
+          </label>
+
+          <input
+            type="email"
+            required
+            id="email"
+            placeholder="Enter your email"
+            name="email"
+            onChange={handlechange}
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition"
+          />
+        </div>
+
+        <div className="w-full">
+          <label className="font-semibold text-gray-700 block mb-2">
+            Password
+          </label>
+
+          <input
+            type="password"
+            required
+            placeholder="Enter your password"
+            name="password"
+            onChange={handlechange}
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="w-full bg-purple-600 text-white font-bold py-3 rounded-lg hover:bg-purple-700 active:scale-95 transition duration-200 shadow-lg"
+        >
+          Login
+        </button>
 
       </div>
+
     </div>
-</form>
+  </form>
   </>
-  );
+);
+    
+
 }
 export default Login;

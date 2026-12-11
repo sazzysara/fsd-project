@@ -13,14 +13,16 @@ import Admin from "./pages/admin/adminLayout";
 import AdminDashboard from "./pages/admin/Adashboard";
 import Details from "./pages/admin/AuserDetails";
 import AdminSettings from "./pages/admin/Asettings";
+import Task from "./pages/task";
+import Project from "./pages/project";
 
 
 function App() {
   return <BrowserRouter>
 <Routes>
   <Route path='/' element={<Login/>} />
-  <Route path='/project' element={<project/>}/>
-  <Route path='/task' element={<task/>} />
+  <Route path='/project' element={<Project/>}/>
+  <Route path='/task' element={<Task/>} />
   <Route path='/team' element={<Team/>} />
   <Route path='/clients'element={<Clients/>} />
   <Route path='/dashboard'element={<Dashboard/>} />

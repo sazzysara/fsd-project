@@ -8,9 +8,12 @@ dotenv.config()
 connectDB()
 
 const authRoutes = require("./routes/authRouter")
+const taskRouter = require("./routes/taskRouter");
 const userRoutes= require("./routes/userRouter")
+const projectRouter=require("./routes/projectRouter")
 const errorhandlemiddleware = require("./middleware/errorhandlemiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
+const teamRouter = require("./routes/teamRouter");
 const app=express()
 
 const allowedorigins = [
@@ -39,6 +42,9 @@ app.use(express.json())
 app.use(limiter) //up
 app.use("/api/users",limiter,userRoutes);
 app.use("/api/auth",limiter,authRoutes)
+app.use("/api/projects", projectRouter);
+app.use("/api/teams", teamRouter);
+app.use("/api/tasks", taskRouter);
 app.use(errorhandlemiddleware) //down - line by line execution
 
 app.listen(5001,()=>{
